@@ -1,11 +1,137 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const checkoutUrl = 'https://inspireai.freshlearn.com/checkout/Course/40017';
+
+const projects = [
+  { number: '01', tag: 'Learn with AI', title: 'AI-Powered Learning Document', body: 'Learn a topic deeply using AI, then turn it into a blog post, explainer, or internal tutorial.', color: 'thinking', image: 'https://res.cloudinary.com/dt0o6mmyr/image/upload/q_auto/f_auto/v1779281347/image_1_efk8t2.jpg' },
+  { number: '02', tag: 'ML Foundations', title: 'Training Your Own ML Model', body: 'Stop treating ML like magic. Train a real model and build intuition around data, optimization, and model behavior.', color: 'read' },
+  { number: '03', tag: 'ML Foundations', title: 'Gradient Descent Visualiser', body: 'Understand and visualize the exact mechanism that drives model training.', color: 'grep' },
+  { number: '04', tag: 'GenAI', title: 'Image Generation Workflow', body: 'Build generative image workflows for product design, marketing, and idea testing.', color: 'edit' },
+  { number: '05', tag: 'GenAI', title: 'AI Video Content System', body: 'Apply video generation AI to a practical workflow that makes your profile more modern and versatile.', color: 'done' },
+  { number: '06', tag: 'Agentic AI', title: 'AI News Intelligence Agent', body: 'Build a multi-step agent that monitors news, surfaces insights, and delivers structured output.', color: 'thinking' },
+  { number: '07', tag: 'Agentic AI / Capstone', title: 'Document Review Automation', body: 'Build a business-use-case AI agent that reviews documents and extracts structured information.', color: 'done' },
+];
+
+const modules = [
+  ['01', 'Introduction to Machine Intelligence', 'Build a robust mental model of how modern AI and ML systems learn, work, and fail.', 'Foundations'],
+  ['02', 'Machine Learning Fundamentals', 'Master data pipelines, model architecture, and training loops with your first guided project.', 'Foundations / Guided Project'],
+  ['03', 'How Models Actually Learn', 'Stop treating ML as a black box. Understand and visualize Gradient Descent.', 'Foundations / Guided Project'],
+  ['04', 'Generative AI, LLMs & Modern Systems', 'Learn how large language models work and use advanced prompting techniques.', 'GenAI'],
+  ['05', 'Image & Video Generation AI', 'Discover diffusion models through two full guided projects.', 'GenAI / 2 Guided Projects'],
+  ['06', 'Coding with AI', 'Use AI as a serious engineering co-pilot and ship production-grade code.', 'Applied AI / Guided Project'],
+  ['07', 'Agentic AI: State-of-the-Art Systems', 'Build multi-step reasoning agents for real business problems.', 'Agents / 2 Guided Projects'],
+  ['08', 'Showcase & Portfolio Publishing', 'Publish your work on LinkedIn and GitHub so recruiters can see it.', 'Career Impact / Resume Assistance'],
+];
+
+const faqs = [
+  ['Do I need prior coding experience?', 'While no advanced ML math background is required, basic programming knowledge, preferably Python or JavaScript, is recommended. The course starts from first principles and guides you through each implementation.'],
+  ['I already code. Is this too basic for me?', 'No. This teaches the AI layer, not programming basics. If you can build, this course gives you the specific AI knowledge and portfolio proof to translate your coding skills into career growth.'],
+  ['How long will this take? I am busy.', 'The program is designed for busy professionals. Most people complete it comfortably alongside their job in 4-8 weeks by spending 2-3 hours per week.'],
+  ['What will my portfolio actually look like?', 'You will have 7 documented, published projects spanning AI-powered learning content, trained ML models, GenAI applications, and two agentic AI systems.'],
+  ['Why should I learn from Priyam specifically?', 'He works at the edge of AI at Google and made the same journey you are considering: no AI background to Microsoft Research, American Express AI/ML, and Google AI Research.'],
+  ['Is there a refund policy?', 'Yes. We offer a 7-day money-back guarantee. Email us within 7 days and we will issue a full refund.'],
+];
 ---
 
 <Layout>
-	<Welcome />
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Inspire AI home"><span>inspire</span><i>.ai</i></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#story">About Priyam</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="button button-primary nav-cta" href={checkoutUrl}>Enroll now <span aria-hidden="true">&#8599;</span></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Inspire AI / Build, prove, get noticed</p>
+        <h1>Stop learning tools.<br /><em>Start building proof.</em></h1>
+        <p class="hero-lede">The first-principles AI program for software engineers. Build 7 production-grade AI systems, publish a portfolio recruiters cannot ignore, and command the AI-native salary premium.</p>
+        <div class="hero-actions">
+          <a class="button button-primary button-large" href={checkoutUrl}>Enroll now <span aria-hidden="true">&#8599;</span></a>
+          <a class="text-link" href="#curriculum">View curriculum <span aria-hidden="true">&#8595;</span></a>
+        </div>
+        <p class="guarantee"><span>&#10003;</span> 7-day money-back guarantee <span>&middot;</span> <span>&#10003;</span> Build a verified portfolio</p>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <p class="eyebrow">Built for engineers who want to move</p>
+      <div class="logo-row"><span>Apple</span><span>Goldman Sachs</span><span>JP Morgan</span><span>Zepto</span><span>Flipkart</span><span>Accenture</span><span>Microsoft</span></div>
+    </section>
+
+    <section class="story section" id="story">
+      <div class="section-intro"><p class="eyebrow">Your instructor</p><h2>He found the path<br /><em>by building it.</em></h2></div>
+      <div class="story-content">
+        <div class="instructor-video-block"><div class="portrait-frame"><iframe class="instructor-video" loading="eager" src="https://www.youtube.com/embed/M7NZibkfy6w?autoplay=1&mute=1&controls=0&loop=1&playlist=M7NZibkfy6w&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3&enablejsapi=1" title="Message from Priyam" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen tabindex="-1"></iframe><div class="video-hover-shield" aria-hidden="true"></div><button class="video-sound-button" type="button" aria-label="Enable video sound">Enable sound</button></div><div class="portrait-caption"><span>Priyam Dalmia</span><span>IIT Kharagpur / Google AI Research</span></div></div>
+        <div class="story-text"><p class="story-lead">My first AI role came after many rejections.</p><p>I studied Aerospace and worked in fluid dynamics. I knew I wanted to move into AI, but nobody was there to tell me which projects to build, how to build them, or how to present them. I figured it out by doing.</p><p>Once I built the right projects and showed them properly, I landed Microsoft Research. That one move changed the trajectory of my career and eventually led me to Google.</p><p><strong>The gap is not intelligence. It is practice and direction.</strong> That is exactly why Inspire AI exists.</p><div class="credentials"><span>IIT Kharagpur alumnus</span><span>AI Research Engineer @ Google</span><span>1,000+ engineers trained</span></div></div>
+      </div>
+    </section>
+
+    <section class="projects section" id="projects">
+      <div class="section-heading"><div><p class="eyebrow">Inside the projects</p><h2>Visual proof of<br /><em>what you will build.</em></h2></div><p>Stop watching tutorials. Start building interactive tools, visualizers, and workflows that have a place on your resume.</p></div>
+      <div class="project-grid">
+        {projects.map((project, index) => <article class:list={['project', index === 0 && 'project-featured']}>
+          {project.image ? <div class="project-image"><img src={project.image} alt="Gradient Descent Visualizer project preview" loading="lazy" /><button class="play-button" aria-label="Play project preview">&#9654;</button></div> : <div class="project-diagram"><div class="diagram-orbit orbit-one"></div><div class="diagram-orbit orbit-two"></div><span class={`diagram-node ${project.color}`}>{project.number}</span><span class="diagram-label">BUILD / TEST / PUBLISH</span></div>}
+          <div class="project-meta"><span class={`timeline-pill ${project.color}`}>{project.tag}</span><span>{project.number} / 07</span></div><h3>{project.title}</h3><p>{project.body}</p><p class="resume-line"><span>&#10003;</span> Resume-ready project guidance</p>
+        </article>)}
+      </div>
+    </section>
+
+    <section class="comparison section">
+      <div class="comparison-heading"><p class="eyebrow">The hard truth</p><h2>Chasing tools<br /><em>will not get you hired.</em></h2></div>
+      <div class="comparison-columns"><div><p class="comparison-label">What 95% of people do</p><ul class="x-list"><li>Watch hours of video playlists without writing a line of code.</li><li>Collect copy-paste prompt templates that do not impress recruiters.</li><li>Collect generic certificates that look exactly like everyone else&apos;s.</li><li>Stay stuck as a commodity developer in crowded job markets.</li></ul></div><div class="comparison-highlight"><p class="comparison-label">What Inspire AI builds</p><ul class="check-list"><li>Build 7 production-grade AI systems from first principles.</li><li>Deploy a public, verifiable portfolio on GitHub and LinkedIn.</li><li>Gain the confidence to lead architecture discussions.</li><li>Unlock roles that value first-principles engineering capability.</li></ul></div></div>
+      <div class="stats"><div><strong>53%</strong><span>higher median salaries for AI-skilled roles in India</span></div><div><strong>70%</strong><span>of job skills expected to change by 2030</span></div><div><strong>1,000+</strong><span>engineers trained, building at top companies</span></div></div>
+    </section>
+
+    <section class="curriculum section" id="curriculum">
+      <div class="section-heading"><div><p class="eyebrow">The course</p><h2>8 structured modules.<br /><em>No long playlists.</em></h2></div><p>Short, focused modules built for working professionals. Intuition-first, not math-heavy. Complete the program alongside your job in a few weeks.</p></div>
+      <div class="module-list">{modules.map(module => <details class="module"><summary><span class="module-number">{module[0]}</span><span class="module-title">{module[1]}</span><span class="module-tag">{module[3]}</span><span class="module-plus">+</span></summary><p>{module[2]}</p></details>)}</div>
+    </section>
+
+    <section class="proof section">
+      <div class="proof-heading"><p class="eyebrow">Proof of outcomes</p><h2>Real SDEs.<br /><em>Real career transitions.</em></h2></div>
+      <div class="quote-grid"><blockquote><p>“The course helped me easily add three solid projects to my resume. The modules prepared me for follow-up questions interviewers had for me on the projects. 10/10 recommended.”</p><footer><strong>Seemant Achari</strong><span>Apple / SDE background to ML path</span></footer></blockquote><blockquote><p>“Every resource was either too shallow or too overwhelming. This course made everything intuitive. It truly was my game-changer for cracking a Day 1 interview.”</p><footer><strong>Khushi Verma</strong><span>Goldman Sachs / Day 1 campus placement</span></footer></blockquote><blockquote><p>“I completed the full project and added it to my resume. In my Flipkart interview, they asked me a lot about this project and I got the offer.”</p><footer><strong>Anwesha Ghosh</strong><span>Flipkart / Product Management</span></footer></blockquote></div>
+    </section>
+
+    <section class="pricing section" id="enroll"><div class="pricing-copy"><p class="eyebrow">One investment</p><h2>Proof that<br /><em>lasts.</em></h2><p>AI-skilled roles pay 53% more at the median. This is the structured path to getting there.</p><div class="value-list"><span>8 structured core lecture bundles</span><span>7 guided industry projects</span><span>Resume and portfolio guidance</span><span>Verifiable certificate of completion</span></div></div><div class="pricing-card"><p class="eyebrow">Complete program</p><h3>Inspire AI</h3><div class="price"><strong>₹1,999</strong><del>₹4,499</del></div><p class="saving">You save ₹2,500 / limited-time pricing</p><ul><li>All 8 structured modules</li><li>7 fully guided, industry-style projects</li><li>Portfolio publishing system</li><li>Quizzes and exercises throughout</li><li>Complete alongside your job in 4-8 weeks</li></ul><a class="button button-primary button-wide" href={checkoutUrl}>Enroll now <span aria-hidden="true">&#8599;</span></a><small>Secure checkout / 7-day money-back guarantee</small></div></section>
+
+    <section class="faq section" id="faq"><div class="faq-heading"><p class="eyebrow">Questions</p><h2>Straight answers.<br /><em>No fluff.</em></h2></div><div class="faq-list">{faqs.map(faq => <details><summary>{faq[0]}<span>+</span></summary><p>{faq[1]}</p></details>)}</div></section>
+
+    <section class="final-cta section"><p class="eyebrow">The AI opportunity is real</p><h2>The question is<br /><em>how you use it.</em></h2><p>Stop watching tools and wondering why nothing is changing. Build something that proves what you can do.</p><a class="button button-primary button-large" href={checkoutUrl}>Enroll now / ₹1,999 <span aria-hidden="true">&#8599;</span></a></section>
+  </main>
+
+  <footer class="site-footer"><a class="wordmark" href="#top"><span>inspire</span><i>.ai</i></a><div><a href="#story">About</a><a href="#projects">Projects</a><a href="#curriculum">Curriculum</a><a href="#enroll">Enroll</a></div><p>&copy; 2026 Inspire AI / Built by Priyam Dalmia / <a href="mailto:priyam.dalmia.kgp@gmail.com">Contact Priyam</a></p></footer>
+
+  <script>
+    const menu = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.desktop-nav');
+    menu?.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-expanded', String(!open));
+      nav?.classList.toggle('mobile-open', !open);
+    });
+    nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      menu?.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('mobile-open');
+    }));
+
+    const instructorVideo = document.querySelector('.instructor-video');
+    const soundButton = document.querySelector('.video-sound-button');
+    soundButton?.addEventListener('click', () => {
+      const youtubeOrigin = 'https://www.youtube.com';
+      const sendCommand = (func, args = []) => instructorVideo?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), youtubeOrigin);
+
+      sendCommand('playVideo');
+      sendCommand('unMute');
+      sendCommand('setVolume', [100]);
+      soundButton.hidden = true;
+    });
+  </script>
 </Layout>
